@@ -1,0 +1,44 @@
+1. What are the benefits (and possibly disadvantages) of using a transformer network as opposed to an RNN network for language modeling?
+	- The main benefit of using a transformer network is a model that trains faster and is less computationally expensive because a transformer is not recurrent and computes the output paralllelly in a sequence, making it easier to learn long-range dependencies in a sequence. 
+
+2. What are the purposes of each of the three vectors (query, key, value) in Scaled Dot-Product Attention? (Hint: Think why they are named that way. How are they used to produce an attention-based output? Alternatively, if you are unsure about the query/key/value naming scheme but are instead more familiar with the traditional notation for attention mechanisms, you can explain in terms of those as well.)
+	- The query and key vectors are used to get the "attention matrix" of a sentence - which describes how closely each word is related to every other word in the sentence. These weights are normalized and multiplied with the value vector, which represents raw information about each word in the sentence (not containing information about relationships between words in a sentence). This yields a vector that takes into account the relationships between words in a sentence via attention and the raw information in each word.
+3. What is the purpose of using multiple heads for attention, instead of just one? (Hint: the paper talks about this!)
+	- Multiheaded attention enables the model to focus on different positions of the word thereby enhancing the attention mechanism. It also allows the model to learn multiple subspace representations of the input embedding because it consists of multiple sets of Q, K, V vectors each focusing on a particular subspace. This, in theory, should allow the model to learn more intricate relationships between tokens in a sequence.
+
+4. What is the purpose of positional encoding, and why would a sinusoid function work for this purpose? Are there other functions that may work for this purpose as well?
+ - The main issue with multiplying the attention with the values is that it loses information about the actual position of each word in the sentence. These embeddings contain information about the relationships between the words, but not about where those words are in the input sentence. To account for this, a positional embedding is added to the input which contains information about the absolute positions of a word in a sequence. A sinusoid function works well for this purpose because of its periodic, alternating nature. Thus, using this function allows for the injection of position-dependent signals to each word embedding in the sequence. Furthermore, it's hypothesized that sinusoid functions also would help learn relative positions. This is because of the properties of sin and cos that allow a transposition of a positional encoding at some position pos (PE at pos + k, for some k) to be represented as a linear function of the original positional encoding itself (PE at pos). 
+
+
+ Model:
+
+ I implemented all the transformer model based on the original "Attention is all you need paper". It consists of an embedding layer, positional encoding, a transformer encoder that consists of a multi-headed attention layer and a position wise feed forward layer connected by residual layers. The multi-headed attention layer makes use of multiple attention heads that perform scaled dot-product attention. 
+
+ SCRIPT TO TRAIN AND TEST MODEL:
+ 	python3 transformer.py data/train_set.txt data/test_set.txt -Tt
+
+ Link to comel.ml page for ALL experiments: https://www.comet.ml/rjp81ncuxu/transformer/view/new.
+
+ I experimented around with different hyper parameters (learning rate, seq_len, etc), with and without dropout, different weight intializations, all of which can be seen above.
+
+ Final Results:
+ 	Link to comet.ml page - https://www.comet.ml/rjp81ncuxu/transformer/2802c6a7568f46378d9776dee03b2f67?experiment-tab=chart&showOutliers=true&smoothing=0&transformY=smoothing&xAxis=step
+
+ 	Hyperparameters: 
+ 	- transformer_size (size of model) : 512
+ 	- learning rate: 0.03
+ 	- seq_len: 50
+ 	- batch size: 100
+ 	- num epochs: 3
+ 	- number of attention heads: 4
+ 	- number of stacked encoder layers: 2
+ 	- size of hidden linear layer in pos-wise feed forward layer (d_ff): 2048
+
+
+ 	PERPLEXITY: 164.76478576660156
+
+ 
+
+
+
+
